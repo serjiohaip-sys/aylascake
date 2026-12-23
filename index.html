@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayla's Cake — каталог десертов 2026</title>
+<meta name="claude:search" content="Каталог десертов кондитерского производства Ayla's Cake для кофеен, ресторанов и магазинов: 40 позиций с весом, числом порций и упаковкой. Можно отфильтровать десерты, открыть описание, собрать список и отправить заявку в WhatsApp. Оформлен как редакционный журнал: кремовый фон, золотые линии, круги, разрезанные на порции.">
+<meta name="description" content="Каталог десертов собственного производства Ayla's Cake, Казахстан: торты, чизкейки, трайфлы, тарталетки и пирожные для кофеен, ресторанов и магазинов.">
+<meta name="theme-color" content="#F6EFE5">
+<link rel="preload" href="fonts/cormorant-garamond-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#catalog">Перейти к каталогу</a>
+
+<header class="hero">
+  <div class="hero-text">
+    <div class="logo" data-logo></div>
+    <div>
+      <h1>Кондитерское производство&nbsp;· Десерты собственного производства</h1>
+      <div class="actions">
+        <a class="btn gold" href="#catalog">Смотреть каталог</a>
+        <a class="btn" href="#request">Оставить заявку</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-photo" id="hero-photo"></div>
+</header>
+
+<div class="body">
+  <div class="bar" id="catalog">
+    <nav class="sections" aria-label="Разделы каталога" id="nav"></nav>
+    <div class="filters" role="group" aria-label="Фильтры">
+      <button type="button" data-filter="new" aria-pressed="false">Новинки</button>
+      <button type="button" data-filter="1500" aria-pressed="false">1500&nbsp;г</button>
+      <button type="button" data-filter="850" aria-pressed="false">850&nbsp;г</button>
+    </div>
+    <a class="bar-request" href="#request">Заявка<span data-count></span></a>
+  </div>
+  <p class="found" id="found" role="status"></p>
+
+  <main id="list"><p class="loading">Загружаем каталог…</p></main>
+  <noscript><p class="loading">Для просмотра каталога включите JavaScript в браузере.</p></noscript>
+
+  <section class="request" id="request" aria-labelledby="request-title">
+    <h2 id="request-title" tabindex="-1">Заявка</h2>
+    <div class="request-list" id="cart"></div>
+    <div class="request-side">
+      <form id="form" novalidate>
+        <p class="field"><label for="f-name">Имя</label><input id="f-name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></p>
+        <p class="field"><label for="f-phone">Телефон</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required aria-describedby="e-phone"><span class="err" id="e-phone"></span></p>
+        <p class="field"><label for="f-place">Заведение <small>необязательно</small></label><input id="f-place" autocomplete="organization"></p>
+        <p class="field"><label for="f-note">Комментарий <small id="note-hint">необязательно</small></label><textarea id="f-note" rows="3" aria-describedby="e-note"></textarea><span class="err" id="e-note"></span></p>
+        <details class="preview"><summary>Посмотреть текст заявки</summary><pre id="preview"></pre></details>
+        <p class="trap" aria-hidden="true"><label>Не заполняйте это поле <input id="website" name="website" tabindex="-1" autocomplete="off"></label></p>
+        <button class="btn gold wide" type="button" id="auto" hidden>Отправить заявку</button>
+        <p class="err" id="auto-error" role="alert"></p>
+        <a class="btn gold wide" id="send" href="https://wa.me/" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+        <p class="note" id="send-note">Откроется чат с <span id="wa-number"></span> и готовым текстом. Заявка уйдёт, когда вы нажмёте «Отправить» в WhatsApp.</p>
+      </form>
+      <div class="sent" id="received" hidden>
+        <h3 id="received-title" tabindex="-1"></h3>
+        <p>Она передана в WhatsApp Ayla’s Cake. Ответ придёт на номер, который вы указали.</p>
+        <button class="btn wide" type="button" id="new">Составить новую заявку</button>
+      </div>
+      <div class="sent" id="sent" hidden>
+        <h3 id="sent-title" tabindex="-1">Остался один шаг</h3>
+        <p>Текст заявки открыт в WhatsApp. Нажмите там «Отправить», иначе мы её не получим.</p>
+        <p class="sent-long" id="sent-long" hidden>Заявка большая, и чат может показать её не целиком. Если текст обрывается, нажмите «Скопировать текст» и вставьте его в чат.</p>
+        <button class="btn gold wide" type="button" id="done">Готово, заявка отправлена</button>
+        <a class="btn wide" id="resend" href="https://wa.me/" target="_blank" rel="noopener">Открыть WhatsApp ещё раз</a>
+        <button class="btn wide" type="button" id="copy">Скопировать текст</button>
+        <button class="text-btn" type="button" id="edit">Вернуться и исправить</button>
+        <p class="note" id="copy-status" role="status"></p>
+        <p class="note" id="call"></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p class="slogan">«вкус, проверенный временем»</p>
+  <div class="foot">
+    <div class="logo" data-logo></div>
+    <ul id="contacts"></ul>
+    <p>Казахстан · 2026</p>
+  </div>
+</footer>
+
+<a class="dock" id="dock" href="#request"></a>
+
+<dialog id="panel" aria-labelledby="panel-title"><div id="panel-body"></div></dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
